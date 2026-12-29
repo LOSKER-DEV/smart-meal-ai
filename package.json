@@ -1,0 +1,17 @@
+{
+  "description": "An open-source smart meal planner that creates delicious, filling and varied recipes based on calorie budgets, nutritional goals, food preferences and available ingredients.",
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT",
+  "name": "smart-meal-ai",
+  "private": true,
+  "scripts": {
+    "check": "node --check server.js && node --check public/js/engine.js && node --check public/js/app.js && npm test",
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "type": "module",
+  "version": "1.0.0",
+  "author": "LOSKER"
+}
