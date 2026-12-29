@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="مخطط وجبات ذكي يولد وصفات مشبعة حسب السعرات المتبقية والمكونات المتوفرة.">
+  <title>Smart Meal AI | مخطط الوجبات الذكي</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">شيفك الشخصي للتخطيط والشبع</p>
+      <h1>وش نطبخ بالسعرات المتبقية؟</h1>
+      <p>وصفات متنوعة ومشبعة بمكونات عادية تناسب بنده والعثيم، دون تونة، وببيض كامل وزبادي كامل الدسم.</p>
+    </div>
+    <div class="hero-badge" aria-hidden="true">🍳</div>
+  </header>
+
+  <main>
+    <section class="card" aria-labelledby="calories-title">
+      <h2 id="calories-title">1. سعراتك اليوم</h2>
+      <div class="grid three">
+        <label>الهدف اليومي (سعرة)<input id="target" type="number" min="800" max="5000" step="10" value="2000"></label>
+        <label>أكلت حتى الآن<input id="consumed" type="number" min="0" max="5000" step="10" value="800"></label>
+        <label>المتبقي يدويًا<input id="remaining" type="number" min="100" max="5000" step="10" value="1200"></label>
+      </div>
+      <p class="hint">تغيير الهدف أو المستهلك يحسب المتبقي تلقائيًا، ويمكنك تعديل المتبقي مباشرة.</p>
+      <label class="check"><input id="showEnglish" type="checkbox"> إظهار أسماء المكونات بالإنجليزية</label>
+    </section>
+
+    <section class="card" aria-labelledby="distribution-title">
+      <h2 id="distribution-title">2. كيف توزعها؟</h2>
+      <div id="distributionOptions" class="chips" role="radiogroup" aria-label="توزيع الوجبات"></div>
+      <div id="customBox" hidden>
+        <p class="hint">عدّل كل جزء بالمنزلق أو الرقم. يجب أن يساوي المجموع السعرات المتبقية.</p>
+        <div id="customSlots"></div>
+        <div class="row">
+          <button id="addMeal" type="button" class="secondary">+ وجبة</button>
+          <button id="addSnack" type="button" class="secondary">+ سناك</button>
+          <strong id="customTotal"></strong>
+        </div>
+      </div>
+      <p id="slotPreview" class="preview"></p>
+    </section>
+
+    <section class="card" aria-labelledby="home-title">
+      <h2 id="home-title">3. وش عندك في البيت؟</h2>
+      <p class="hint">اختياري. عند الاختيار نفضّل الوصفات التي تعتمد أساسًا على مكوناتك، مع مواد مؤونة شائعة.</p>
+      <div id="availablePicker" class="picker"></div>
+      <details>
+        <summary>استبعاد مكونات لا أريدها</summary>
+        <div id="excludedPicker" class="picker"></div>
+      </details>
+    </section>
+
+    <button id="generate" class="primary" type="button">ولّد وصفات مشبعة</button>
+    <p id="status" role="status" aria-live="polite"></p>
+    <section id="results" aria-label="الوصفات المقترحة"></section>
+
+    <section class="card">
+      <div class="row spread">
+        <h2>المفضلة والسجل</h2>
+        <select id="libraryFilter" aria-label="تصفية المكتبة">
+          <option value="all">الكل</option><option value="favorite">المفضلة</option>
+          <option value="tried">جرّبتها</option><option value="hidden">المخفية</option>
+        </select>
+      </div>
+      <div id="library" class="library"></div>
+      <p class="hint">الخصوصية: السجل والمفضلة والتقييمات محفوظة في متصفحك فقط ولا تُرسل إلى الخادم. يمكنك حذفها نهائيًا من هذا الجهاز في أي وقت.</p>
+      <button id="clearLibrary" type="button" class="secondary">مسح السجل والتقييمات</button>
+    </section>
+
+    <section class="card muted">
+      <h2>ملاحظة مهمة</h2>
+      <p>القيم الغذائية والتكلفة تقديرات عامة للمكونات، وليست بديلًا عن ملصق المنتج أو استشارة مختص. راجع مسببات الحساسية ودرجات نضج اللحوم والبيض.</p>
+    </section>
+  </main>
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
